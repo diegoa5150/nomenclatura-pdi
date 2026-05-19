@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nomenclatura de Documentos — IGAC</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F2ED;
+  --surface: #FEFCF8;
+  --surface2: #EFECE6;
+  --border: #DDD9D0;
+  --border2: #C8C3B8;
+  --text: #1A1714;
+  --text2: #6B6660;
+  --text3: #9E9890;
+  --accent: #2A5C45;
+  --accent-light: #E8F0EC;
+  --accent2: #8B3A1E;
+  --mono: 'DM Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+  --serif: 'Fraunces', serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+header {
+  margin-bottom: 3rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2rem;
+}
+
+.logo-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 1rem;
+}
+
+.logo-badge {
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.logo-sub {
+  font-size: 12px;
+  color: var(--text3);
+  font-family: var(--mono);
+  letter-spacing: 0.05em;
+}
+
+h1 {
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--text2);
+  max-width: 520px;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.step.active { border-color: var(--accent); }
+.step.done { border-color: var(--border2); }
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 1rem 1.25rem;
+}
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text3);
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.step.active .step-num {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.step.done .step-num {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.step-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.step.active .step-label { color: var(--accent); }
+.step.done .step-label { color: var(--text2); }
+
+.step-body {
+  padding: 0 1.25rem 1.25rem;
+  display: none;
+}
+
+.step.active .step-body,
+.step.always .step-body { display: block; }
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 12px;
+  color: var(--text2);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+select, input[type=text], input[type=date] {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 9px 12px;
+  width: 100%;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B6660' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 32px;
+}
+
+select:focus, input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(42, 92, 69, 0.1);
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+.result-section {
+  margin-top: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.result-header {
+  background: var(--accent);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.result-header-label {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  font-weight: 500;
+}
+
+.result-body {
+  padding: 1.5rem 1.25rem;
+}
+
+.result-name {
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--text);
+  word-break: break-all;
+  line-height: 1.7;
+  min-height: 28px;
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+
+.result-name.empty {
+  color: var(--text3);
+  font-style: italic;
+  font-family: var(--sans);
+  font-size: 14px;
+}
+
+.anatomy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 1.25rem;
+}
+
+.chunk {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid;
+}
+
+.chunk-fecha { background: #EEF4FF; color: #1A4BAA; border-color: #B8CCF0; }
+.chunk-dane  { background: #FFF4EC; color: #9B3F10; border-color: #F0C8A8; }
+.chunk-tipo  { background: #EAF4EE; color: #1A5C35; border-color: #A8D8BC; }
+.chunk-nivel { background: #F5EEFF; color: #5B1AA8; border-color: #D0B0F0; }
+.chunk-zona  { background: #FFFAEC; color: #8B6010; border-color: #E8D090; }
+.chunk-extra { background: #FCEEFF; color: #7A1080; border-color: #DDA0EC; }
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid;
+  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.btn-primary:hover { background: #224d38; }
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text2);
+  border-color: var(--border2);
+}
+.btn-secondary:hover { background: var(--surface2); }
+
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.folder-section {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  background: var(--surface2);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.folder-title {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text2);
+  margin-bottom: 10px;
+}
+
+.folder-path {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent2);
+  line-height: 2;
+}
+
+.folder-path span {
+  display: inline-block;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 1px 8px;
+  margin: 2px 3px;
+}
+
+.tag-ok {
+  display: inline-block;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 2rem 0;
+}
+
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 4rem;
+  font-family: var(--mono);
+}
+
+@media (max-width: 520px) {
+  h1 { font-size: 1.6rem; }
+  .page { padding: 2rem 1rem 4rem; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>Generador de nombres de documentos · <em>PDI</em></h1>
+    <p class="subtitle">Herramienta de apoyo para el nombramiento estandarizado de archivos del componente social y ambiental, en el marco del Procedimiento de Diálogo e Interlocución Social con Enfoque Intercultural (PDI) del IGAC.</p>
+  <p style="margin-top:1rem;font-size:13px;color:var(--text2);line-height:1.7;max-width:560px;border-left:2px solid var(--border2);padding-left:12px">
+    Esta es una herramienta de uso práctico, desarrollada de manera independiente para facilitar el trabajo cotidiano del equipo social. No hace parte del Listado Maestro de Documentos del IGAC ni del Sistema de Gestión de Calidad de la entidad, y no tiene carácter oficial. Su contenido se basa en el instructivo de nombramiento vigente del componente social y ambiental.
+  </p>
+  </header>
+
+  <div class="steps">
+
+    <!-- PASO 1 -->
+    <div class="step always" id="step1">
+      <div class="step-header">
+        <div class="step-num">1</div>
+        <div class="step-label">Tipo de documento</div>
+      </div>
+      <div class="step-body">
+        <div class="field-row">
+          <div class="field">
+            <label>¿Qué tipo de documento es?</label>
+            <select id="tipo" onchange="update()">
+              <option value="">— seleccionar —</option>
+              <optgroup label="Informes de interlocución">
+                <option value="infor_interloc">Informe de interlocución</option>
+                <option value="ficha_recol">Ficha de recolección de información</option>
+                <option value="carto_soci">Cartografía social</option>
+              </optgroup>
+              <optgroup label="Registros">
+                <option value="regis_fotog">Registro fotográfico</option>
+                <option value="regis_video">Registro de video</option>
+                <option value="list_asis">Lista de asistencia</option>
+              </optgroup>
+              <optgroup label="Difusión y convocatoria">
+                <option value="difus_perif">Difusión — perifoneo</option>
+                <option value="difus_volan">Difusión — volante/flyer</option>
+                <option value="convoc">Convocatoria</option>
+                <option value="ofici_convoc">Oficio de convocatoria</option>
+                <option value="encu">Encuesta de satisfacción</option>
+              </optgroup>
+              <optgroup label="Presentaciones">
+                <option value="ppt_socializa">Presentación de socialización</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASO 2 -->
+    <div class="step" id="step2">
+      <div class="step-header">
+        <div class="step-num">2</div>
+        <div class="step-label">Fecha y municipio</div>
+      </div>
+      <div class="step-body">
+        <div class="field-row">
+          <div class="field">
+            <label>Fecha de la jornada</label>
+            <input type="date" id="fecha" onchange="update()">
+          </div>
+        </div>
+        <div class="field-row" style="margin-top:10px">
+          <div class="field">
+            <label>Departamento</label>
+            <select id="depto" onchange="cargarMunicipios()">
+              <option value="">— seleccionar departamento —</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Municipio</label>
+            <select id="mpio" onchange="update()" disabled>
+              <option value="">— primero seleccione departamento —</option>
+            </select>
+          </div>
+        </div>
+        <div class="hint" id="dane-display" style="display:none">
+          Código DANE generado: <strong id="dane-val" style="font-family:var(--mono);color:var(--accent)"></strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASO 3: Nivel -->
+    <div class="step" id="step3">
+      <div class="step-header">
+        <div class="step-num">3</div>
+        <div class="step-label">Nivel de interlocución</div>
+      </div>
+      <div class="step-body">
+        <div class="field-row">
+          <div class="field">
+            <label>Nivel</label>
+            <select id="nivel" onchange="update()">
+              <option value="0">Nivel 0 — preoperativo</option>
+              <option value="1">Nivel 1 — inicio operativo</option>
+              <option value="2" selected>Nivel 2 — operativo</option>
+              <option value="3">Nivel 3 — operativo</option>
+              <option value="4">Nivel 4 — posoperativo</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASO 4a: Actor (nivel 0 y 1) -->
+    <div class="step" id="step4a">
+      <div class="step-header">
+        <div class="step-num">4</div>
+        <div class="step-label">Tipo de actor</div>
+      </div>
+      <div class="step-body">
+        <div class="field-row">
+          <div class="field">
+            <label>Actor convocado</label>
+            <select id="actor" onchange="update()">
+              <option value="institu">Institucional</option>
+              <option value="comun">Comunitario</option>
+              <option value="etni">Étnico</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASO 4b: Zona + UIT (niveles 2 y 3) -->
+    <div class="step" id="step4b">
+      <div class="step-header">
+        <div class="step-num">4</div>
+        <div class="step-label">Zona y unidad de intervención</div>
+      </div>
+      <div class="step-body">
+        <div class="field-row">
+          <div class="field">
+            <label>Zona</label>
+            <select id="zona" onchange="update()">
+              <option value="rur">Rural</option>
+              <option value="urb">Urbana</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Número de UIT</label>
+            <input type="text" id="uit" placeholder="ej: 1" oninput="update()">
+          </div>
+        </div>
+        <div class="field-row" style="margin-top:10px">
+          <div class="field">
+            <label id="sector-label">Nombre vereda / corregimiento</label>
+            <input type="text" id="sector" placeholder="ej: elmolino" oninput="update()">
+          </div>
+        </div>
+        <p class="hint">Escriba el nombre sin espacios ni guiones, todo en minúscula. Ej: lamontana (máx. 16 caracteres)</p>
+      </div>
+    </div>
+
+    <!-- PASO 4b-carto: Zona + UIT + veredas múltiples (cartografía social niveles 2 y 3) -->
+    <div class="step" id="step4b-carto">
+      <div class="step-header"><div class="step-num">4</div><div class="step-label">Zona, UIT y veredas</div></div>
+      <div class="step-body">
+        <div class="field-row">
+          <div class="field">
+            <label>Zona</label>
+            <select id="zona-carto" onchange="update()">
+              <option value="rur">Rural</option>
+              <option value="urb">Urbana</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Número de UIT</label>
+            <input type="text" id="uit-carto" placeholder="ej: 1" oninput="update()">
+          </div>
+        </div>
+        <div class="field-row" style="margin-top:10px">
+          <div class="field">
+            <label>Veredas / sectores cubiertos</label>
+            <input type="text" id="veredas-carto" placeholder="ej: ptoesperanza" oninput="update()">
+          </div>
+        </div>
+        <p class="hint">Escriba los nombres de las veredas sin espacios, todo en minúscula y pegados uno tras otro. Se recortará automáticamente a 16 caracteres. Ej: ptoesperanzalapazcampoalegre</p>
+      </div>
+    </div>
+
+    <!-- PASO 4b-carto1: Veredas para cartografía nivel 1 comunitario -->
+    <div class="step" id="step4b-carto1">
+      <div class="step-header"><div class="step-num">4</div><div class="step-label">Veredas de la cartografía</div></div>
+      <div class="step-body">
+        <div class="field-row">
+          <div class="field">
+            <label>Veredas / sectores cubiertos</label>
+            <input type="text" id="veredas-carto1" placeholder="ej: lamonatanapotrerito" oninput="update()">
+          </div>
+        </div>
+        <p class="hint">Escriba los nombres sin espacios ni guiones, todo en minúscula y pegados. Se recortará automáticamente a 16 caracteres.</p>
+      </div>
+    </div>
+
+    <!-- PASO 4c: Foto/video -->
+    <div class="step" id="step4c">
+      <div class="step-header">
+        <div class="step-num">4</div>
+        <div class="step-label">Detalles del registro</div>
+      </div>
+      <div class="step-body">
+        <div class="field-row">
+          <div class="field">
+            <label>Número de foto/video</label>
+            <input type="text" id="numfoto" placeholder="ej: 01" oninput="update()">
+          </div>
+          <div class="field">
+            <label>Zona</label>
+            <select id="zona-foto" onchange="update()">
+              <option value="rur">Rural</option>
+              <option value="urb">Urbana</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASO 4d: Presentación -->
+    <div class="step" id="step4d">
+      <div class="step-header">
+        <div class="step-num">4</div>
+        <div class="step-label">Tipo de presentación</div>
+      </div>
+      <div class="step-body">
+        <div class="field-row">
+          <div class="field">
+            <label>Contenido de la presentación</label>
+            <select id="ppt" onchange="update()">
+              <option value="pdigral">PDI general</option>
+              <option value="enfo">Enfoques diferenciales</option>
+              <option value="gestdoc">Gestión documental</option>
+              <option value="seguimcalid">Seguimiento y calidad</option>
+              <option value="carto">Cartografía social</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASO 5: Consecutivo -->
+    <div class="step" id="step5">
+      <div class="step-header">
+        <div class="step-num">5</div>
+        <div class="step-label">¿Es un duplicado de la misma fecha?</div>
+      </div>
+      <div class="step-body">
+        <div class="field-row">
+          <div class="field">
+            <label>Consecutivo (0 = único, 1, 2, 3... si hay más)</label>
+            <select id="consec" onchange="update()">
+              <option value="0">0 — único documento</option>
+              <option value="1">01</option>
+              <option value="2">02</option>
+              <option value="3">03</option>
+              <option value="4">04</option>
+              <option value="5">05</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint">Según el instructivo: cuando un documento tiene el mismo nombre y fecha, se numera al final en consecutivo.</p>
+      </div>
+    </div>
+
+  </div><!-- /steps -->
+
+  <div class="divider"></div>
+
+  <!-- RESULTADO -->
+  <div class="result-section">
+    <div class="result-header">
+      <span class="result-header-label">Nombre del archivo generado</span>
+      <span style="font-size:11px;color:rgba(255,255,255,0.6);font-family:var(--mono)">formato PDF</span>
+    </div>
+    <div class="result-body">
+      <div class="result-name empty" id="result-name">Complete los campos para generar el nombre.</div>
+      <div class="anatomy" id="anatomy"></div>
+      <div class="btn-row">
+        <button class="btn-primary" id="btn-copy" onclick="copiar()" disabled>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          Copiar nombre
+        </button>
+        <button class="btn-secondary" onclick="limpiar()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1018 0 9 9 0 00-18 0M3 12h4"/><path d="M7 8l-4 4 4 4"/></svg>
+          Limpiar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARPETA SUGERIDA -->
+  <div class="folder-section" id="folder-section" style="display:none">
+    <div class="folder-title">📁 Carpeta donde debe guardarse</div>
+    <div class="folder-path" id="folder-path"></div>
+  </div>
+
+  <footer>
+    <p>Instructivo de Nombramiento — Componente Social y Ambiental · Subdirección de Proyectos · IGAC</p>
+    <p style="margin-top:8px">Herramienta desarrollada por <strong>Diego Acosta</strong>, Sociólogo, Universidad Nacional de Colombia · Versión 1.0 · 2026</p>
+    <p style="margin-top:6px"><a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" style="color:var(--accent);text-decoration:none;font-family:var(--mono)">CC BY 4.0</a> — Licencia <em>Creative Commons Atribución 4.0</em>. Creative Commons es una iniciativa sin ánimo de lucro que promueve el acceso libre al conocimiento y la cultura como bien común. Bajo esta licencia, cualquier persona puede usar, compartir y adaptar esta herramienta de forma gratuita, siempre que cite la autoría original.</p>
+  </footer>
+
+</div>
+
+<script>
+const DIVIPOLA = {"Amazonas":{"dep":"91","municipios":{"Leticia":"001","El Encanto":"263","La Chorrera":"405","La Pedrera":"407","La Victoria":"430","Mirití - Paraná":"460","Puerto Alegría":"530","Puerto Arica":"536","Puerto Nariño":"540","Puerto Santander":"669","Tarapacá":"798"}},"Antioquia":{"dep":"05","municipios":{"Medellín":"001","Abejorral":"002","Abriaquí":"004","Alejandría":"021","Amagá":"030","Amalfi":"031","Andes":"034","Angelópolis":"036","Angostura":"038","Anorí":"040","Santa Fé De Antioquia":"042","Anzá":"044","Apartadó":"045","Arboletes":"051","Argelia":"055","Armenia":"059","Barbosa":"079","Belmira":"086","Bello":"088","Betania":"091","Betulia":"093","Ciudad Bolívar":"101","Briceño":"107","Buriticá":"113","Cáceres":"120","Caicedo":"125","Caldas":"129","Campamento":"134","Cañasgordas":"138","Caracolí":"142","Caramanta":"145","Carepa":"147","El Carmen De Viboral":"148","Carolina":"150","Caucasia":"154","Chigorodó":"172","Cisneros":"190","Cocorná":"197","Concepción":"206","Concordia":"209","Copacabana":"212","Dabeiba":"234","Donmatías":"237","Ebéjico":"240","El Bagre":"250","Entrerríos":"264","Envigado":"266","Fredonia":"282","Frontino":"284","Giraldo":"306","Girardota":"308","Gómez Plata":"310","Granada":"313","Guadalupe":"315","Guarne":"318","Guatapé":"321","Heliconia":"347","Hispania":"353","Itagüí":"360","Ituango":"361","Jardín":"364","Jericó":"368","La Ceja":"376","La Estrella":"380","La Pintada":"390","La Unión":"400","Liborina":"411","Maceo":"425","Marinilla":"440","Montebello":"467","Murindó":"475","Mutatá":"480","Nariño":"483","Necoclí":"490","Nechí":"495","Olaya":"501","Peñol":"541","Peque":"543","Pueblorrico":"576","Puerto Berrío":"579","Puerto Nare":"585","Puerto Triunfo":"591","Remedios":"604","Retiro":"607","Rionegro":"615","Sabanalarga":"628","Sabaneta":"631","Salgar":"642","San Andrés De Cuerquía":"647","San Carlos":"649","San Francisco":"652","San Jerónimo":"656","San José De La Montaña":"658","San Juan De Urabá":"659","San Luis":"660","San Pedro De Los Milagros":"664","San Pedro De Urabá":"665","San Rafael":"667","San Roque":"670","San Vicente Ferrer":"674","Santa Bárbara":"679","Santa Rosa De Osos":"686","Santo Domingo":"690","El Santuario":"697","Segovia":"736","Sonsón":"756","Sopetrán":"761","Támesis":"789","Tarazá":"790","Tarso":"792","Titiribí":"809","Toledo":"819","Turbo":"837","Uramita":"842","Urrao":"847","Valdivia":"854","Valparaíso":"856","Vegachí":"858","Venecia":"861","Vigía Del Fuerte":"873","Yalí":"885","Yarumal":"887","Yolombó":"890","Yondó":"893","Zaragoza":"895"}},"Arauca":{"dep":"81","municipios":{"Arauca":"001","Arauquita":"065","Cravo Norte":"220","Fortul":"300","Puerto Rondón":"591","Saravena":"736","Tame":"794"}},"Archipiélago De San Andrés, Providencia Y Santa Catalina":{"dep":"88","municipios":{"San Andrés":"001","Providencia":"564"}},"Atlántico":{"dep":"08","municipios":{"Barranquilla":"001","Baranoa":"078","Campo De La Cruz":"137","Candelaria":"141","Galapa":"296","Juan De Acosta":"372","Luruaco":"421","Malambo":"433","Manatí":"436","Palmar De Varela":"520","Piojó":"549","Polonuevo":"558","Ponedera":"560","Puerto Colombia":"573","Repelón":"606","Sabanagrande":"634","Sabanalarga":"638","Santa Lucía":"675","Santo Tomás":"685","Soledad":"758","Suan":"770","Tubará":"832","Usiacurí":"849"}},"Bogotá, D.C.":{"dep":"11","municipios":{"Bogotá, D.C.":"001"}},"Bolívar":{"dep":"13","municipios":{"Cartagena De Indias":"001","Achí":"006","Altos Del Rosario":"030","Arenal":"042","Arjona":"052","Arroyohondo":"062","Barranco De Loba":"074","Calamar":"140","Cantagallo":"160","Cicuco":"188","Córdoba":"212","Clemencia":"222","El Carmen De Bolívar":"244","El Guamo":"248","El Peñón":"268","Hatillo De Loba":"300","Magangué":"430","Mahates":"433","Margarita":"440","María La Baja":"442","Montecristo":"458","Santa Cruz De Mompox":"468","Morales":"473","Norosí":"490","Pinillos":"549","Regidor":"580","Río Viejo":"600","San Cristóbal":"620","San Estanislao":"647","San Fernando":"650","San Jacinto":"654","San Jacinto Del Cauca":"655","San Juan Nepomuceno":"657","San Martín De Loba":"667","San Pablo":"670","Santa Catalina":"673","Santa Rosa":"683","Santa Rosa Del Sur":"688","Simití":"744","Soplaviento":"760","Talaigua Nuevo":"780","Tiquisio":"810","Turbaco":"836","Turbaná":"838","Villanueva":"873","Zambrano":"894"}},"Boyacá":{"dep":"15","municipios":{"Tunja":"001","Almeida":"022","Aquitania":"047","Arcabuco":"051","Belén":"087","Berbeo":"090","Betéitiva":"092","Boavita":"097","Boyacá":"104","Briceño":"106","Buenavista":"109","Busbanzá":"114","Caldas":"131","Campohermoso":"135","Cerinza":"162","Chinavita":"172","Chiquinquirá":"176","Chiscas":"180","Chita":"183","Chitaraque":"185","Chivatá":"187","Ciénega":"189","Cómbita":"204","Coper":"212","Corrales":"215","Covarachía":"218","Cubará":"223","Cucaita":"224","Cuítiva":"226","Chíquiza":"232","Chivor":"236","Duitama":"238","El Cocuy":"244","El Espino":"248","Firavitoba":"272","Floresta":"276","Gachantivá":"293","Gámeza":"296","Garagoa":"299","Guacamayas":"317","Guateque":"322","Guayatá":"325","Güicán De La Sierra":"332","Iza":"362","Jenesano":"367","Jericó":"368","Labranzagrande":"377","La Capilla":"380","La Victoria":"401","La Uvita":"403","Villa De Leyva":"407","Macanal":"425","Maripí":"442","Miraflores":"455","Mongua":"464","Monguí":"466","Moniquirá":"469","Motavita":"476","Muzo":"480","Nobsa":"491","Nuevo Colón":"494","Oicatá":"500","Otanche":"507","Pachavita":"511","Páez":"514","Paipa":"516","Pajarito":"518","Panqueba":"522","Pauna":"531","Paya":"533","Paz De Río":"537","Pesca":"542","Pisba":"550","Puerto Boyacá":"572","Quípama":"580","Ramiriquí":"599","Ráquira":"600","Rondón":"621","Saboyá":"632","Sáchica":"638","Samacá":"646","San Eduardo":"660","San José De Pare":"664","San Luis De Gaceno":"667","San Mateo":"673","San Miguel De Sema":"676","San Pablo De Borbur":"681","Santana":"686","Santa María":"690","Santa Rosa De Viterbo":"693","Santa Sofía":"696","Sativanorte":"720","Sativasur":"723","Siachoque":"740","Soatá":"753","Socotá":"755","Socha":"757","Sogamoso":"759","Somondoco":"761","Sora":"762","Sotaquirá":"763","Soracá":"764","Susacón":"774","Sutamarchán":"776","Sutatenza":"778","Tasco":"790","Tenza":"798","Tibaná":"804","Tibasosa":"806","Tinjacá":"808","Tipacoque":"810","Toca":"814","Togüí":"816","Tópaga":"820","Tota":"822","Tununguá":"832","Turmequé":"835","Tuta":"837","Tutazá":"839","Úmbita":"842","Ventaquemada":"861","Viracachá":"879","Zetaquira":"897"}},"Caldas":{"dep":"17","municipios":{"Manizales":"001","Aguadas":"013","Anserma":"042","Aranzazu":"050","Belalcázar":"088","Chinchiná":"174","Filadelfia":"272","La Dorada":"380","La Merced":"388","Manzanares":"433","Marmato":"442","Marquetalia":"444","Marulanda":"446","Neira":"486","Norcasia":"495","Pácora":"513","Palestina":"524","Pensilvania":"541","Riosucio":"614","Risaralda":"616","Salamina":"653","Samaná":"662","San José":"665","Supía":"777","Victoria":"867","Villamaría":"873","Viterbo":"877"}},"Caquetá":{"dep":"18","municipios":{"Florencia":"001","Albania":"029","Belén De Los Andaquíes":"094","Cartagena Del Chairá":"150","Curillo":"205","El Doncello":"247","El Paujíl":"256","La Montañita":"410","Milán":"460","Morelia":"479","Puerto Rico":"592","San José Del Fragua":"610","San Vicente Del Caguán":"753","Solano":"756","Solita":"785","Valparaíso":"860"}},"Casanare":{"dep":"85","municipios":{"Yopal":"001","Aguazul":"010","Chámeza":"015","Hato Corozal":"125","La Salina":"136","Maní":"139","Monterrey":"162","Nunchía":"225","Orocué":"230","Paz De Ariporo":"250","Pore":"263","Recetor":"279","Sabanalarga":"300","Sácama":"315","San Luis De Palenque":"325","Támara":"400","Tauramena":"410","Trinidad":"430","Villanueva":"440"}},"Cauca":{"dep":"19","municipios":{"Popayán":"001","Almaguer":"022","Argelia":"050","Balboa":"075","Bolívar":"100","Buenos Aires":"110","Cajibío":"130","Caldono":"137","Caloto":"142","Corinto":"212","El Tambo":"256","Florencia":"290","Guachené":"300","Guapi":"318","Inzá":"355","Jambaló":"364","La Sierra":"392","La Vega":"397","López De Micay":"418","Mercaderes":"450","Miranda":"455","Morales":"473","Padilla":"513","Páez":"517","Patía":"532","Piamonte":"533","Piendamó - Tunía":"548","Puerto Tejada":"573","Puracé":"585","Rosas":"622","San Sebastián":"693","Santander De Quilichao":"698","Santa Rosa":"701","Silvia":"743","Sotará - Paispamba":"760","Suárez":"780","Sucre":"785","Timbío":"807","Timbiquí":"809","Toribío":"821","Totoró":"824","Villa Rica":"845"}},"Cesar":{"dep":"20","municipios":{"Valledupar":"001","Aguachica":"011","Agustín Codazzi":"013","Astrea":"032","Becerril":"045","Bosconia":"060","Chimichagua":"175","Chiriguaná":"178","Curumaní":"228","El Copey":"238","El Paso":"250","Gamarra":"295","González":"310","La Gloria":"383","La Jagua De Ibirico":"400","Manaure Balcón Del Cesar":"443","Pailitas":"517","Pelaya":"550","Pueblo Bello":"570","Río De Oro":"614","La Paz":"621","San Alberto":"710","San Diego":"750","San Martín":"770","Tamalameque":"787"}},"Chocó":{"dep":"27","municipios":{"Quibdó":"001","Acandí":"006","Alto Baudó":"025","Atrato":"050","Bagadó":"073","Bahía Solano":"075","Bajo Baudó":"077","Bojayá":"099","El Cantón Del San Pablo":"135","Carmen Del Darién":"150","Cértegui":"160","Condoto":"205","El Carmen De Atrato":"245","El Litoral Del San Juan":"250","Istmina":"361","Juradó":"372","Lloró":"413","Medio Atrato":"425","Medio Baudó":"430","Medio San Juan":"450","Nóvita":"491","Nuevo Belén De Bajirá":"493","Nuquí":"495","Río Iró":"580","Río Quito":"600","Riosucio":"615","San José Del Palmar":"660","Sipí":"745","Tadó":"787","Unguía":"800","Unión Panamericana":"810"}},"Cundinamarca":{"dep":"25","municipios":{"Agua De Dios":"001","Albán":"019","Anapoima":"035","Anolaima":"040","Arbeláez":"053","Beltrán":"086","Bituima":"095","Bojacá":"099","Cabrera":"120","Cachipay":"123","Cajicá":"126","Caparrapí":"148","Cáqueza":"151","Carmen De Carupa":"154","Chaguaní":"168","Chía":"175","Chipaque":"178","Choachí":"181","Chocontá":"183","Cogua":"200","Cota":"214","Cucunubá":"224","El Colegio":"245","El Peñón":"258","El Rosal":"260","Facatativá":"269","Fómeque":"279","Fosca":"281","Funza":"286","Fúquene":"288","Fusagasugá":"290","Gachalá":"293","Gachancipá":"295","Gachetá":"297","Gama":"299","Girardot":"307","Granada":"312","Guachetá":"317","Guaduas":"320","Guasca":"322","Guataquí":"324","Guatavita":"326","Guayabal De Síquima":"328","Guayabetal":"335","Gutiérrez":"339","Jerusalén":"368","Junín":"372","La Calera":"377","La Mesa":"386","La Palma":"394","La Peña":"398","La Vega":"402","Lenguazaque":"407","Machetá":"426","Madrid":"430","Manta":"436","Medina":"438","Mosquera":"473","Nariño":"483","Nemocón":"486","Nilo":"488","Nimaima":"489","Nocaima":"491","Venecia":"506","Pacho":"513","Paime":"518","Pandi":"524","Paratebueno":"530","Pasca":"535","Puerto Salgar":"572","Pulí":"580","Quebradanegra":"592","Quetame":"594","Quipile":"596","Apulo":"599","Ricaurte":"612","San Antonio Del Tequendama":"645","San Bernardo":"649","San Cayetano":"653","San Francisco":"658","San Juan De Rioseco":"662","Sasaima":"718","Sesquilé":"736","Sibaté":"740","Silvania":"743","Simijaca":"745","Soacha":"754","Sopó":"758","Subachoque":"769","Suesca":"772","Supatá":"777","Susa":"779","Sutatausa":"781","Tabio":"785","Tausa":"793","Tena":"797","Tenjo":"799","Tibacuy":"805","Tibirita":"807","Tocaima":"815","Tocancipá":"817","Topaipí":"823","Ubalá":"839","Ubaque":"841","Villa De San Diego De Ubaté":"843","Une":"845","Útica":"851","Vergara":"862","Vianí":"867","Villagómez":"871","Villapinzón":"873","Villeta":"875","Viotá":"878","Yacopí":"885","Zipacón":"898","Zipaquirá":"899"}},"Córdoba":{"dep":"23","municipios":{"Montería":"001","Ayapel":"068","Buenavista":"079","Canalete":"090","Cereté":"162","Chimá":"168","Chinú":"182","Ciénaga De Oro":"189","Cotorra":"300","La Apartada":"350","Lorica":"417","Los Córdobas":"419","Momil":"464","Montelíbano":"466","Moñitos":"500","Planeta Rica":"555","Pueblo Nuevo":"570","Puerto Escondido":"574","Puerto Libertador":"580","Purísima De La Concepción":"586","Sahagún":"660","San Andrés De Sotavento":"670","San Antero":"672","San Bernardo Del Viento":"675","San Carlos":"678","San José De Uré":"682","San Pelayo":"686","Tierralta":"807","Tuchín":"815","Valencia":"855"}},"Guainía":{"dep":"94","municipios":{"Inírida":"001","Barrancominas":"343","San Felipe":"883","Puerto Colombia":"884","La Guadalupe":"885","Cacahual":"886","Pana Pana":"887","Morichal":"888"}},"Guaviare":{"dep":"95","municipios":{"San José Del Guaviare":"001","Calamar":"015","El Retorno":"025","Miraflores":"200"}},"Huila":{"dep":"41","municipios":{"Neiva":"001","Acevedo":"006","Agrado":"013","Aipe":"016","Algeciras":"020","Altamira":"026","Baraya":"078","Campoalegre":"132","Colombia":"206","Elías":"244","Garzón":"298","Gigante":"306","Guadalupe":"319","Hobo":"349","Íquira":"357","Isnos":"359","La Argentina":"378","La Plata":"396","Nátaga":"483","Oporapa":"503","Paicol":"518","Palermo":"524","Palestina":"530","Pital":"548","Pitalito":"551","Rivera":"615","Saladoblanco":"660","San Agustín":"668","Santa María":"676","Suaza":"770","Tarqui":"791","Tesalia":"797","Tello":"799","Teruel":"801","Timaná":"807","Villavieja":"872","Yaguará":"885"}},"La Guajira":{"dep":"44","municipios":{"Riohacha":"001","Albania":"035","Barrancas":"078","Dibulla":"090","Distracción":"098","El Molino":"110","Fonseca":"279","Hatonuevo":"378","La Jagua Del Pilar":"420","Maicao":"430","Manaure":"560","San Juan Del Cesar":"650","Uribia":"847","Urumita":"855","Villanueva":"874"}},"Magdalena":{"dep":"47","municipios":{"Santa Marta":"001","Algarrobo":"030","Aracataca":"053","Ariguaní":"058","Cerro De San Antonio":"161","Chivolo":"170","Ciénaga":"189","Concordia":"205","El Banco":"245","El Piñón":"258","El Retén":"268","Fundación":"288","Guamal":"318","Nueva Granada":"460","Pedraza":"541","Pijiño Del Carmen":"545","Pivijay":"551","Plato":"555","Puebloviejo":"570","Remolino":"605","Sabanas De San Ángel":"660","Salamina":"675","San Sebastián De Buenavista":"692","San Zenón":"703","Santa Ana":"707","Santa Bárbara De Pinto":"720","Sitionuevo":"745","Tenerife":"798","Zapayán":"960","Zona Bananera":"980"}},"Meta":{"dep":"50","municipios":{"Villavicencio":"001","Acacías":"006","Barranca De Upía":"110","Cabuyaro":"124","Castilla La Nueva":"150","Cubarral":"223","Cumaral":"226","El Calvario":"245","El Castillo":"251","El Dorado":"270","Fuente De Oro":"287","Granada":"313","Guamal":"318","Mapiripán":"325","Mesetas":"330","La Macarena":"350","Uribe":"370","Lejanías":"400","Puerto Concordia":"450","Puerto Gaitán":"568","Puerto López":"573","Puerto Lleras":"577","Puerto Rico":"590","Restrepo":"606","San Carlos De Guaroa":"680","San Juan De Arama":"683","San Juanito":"686","San Martín":"689","Vistahermosa":"711"}},"Nariño":{"dep":"52","municipios":{"Pasto":"001","Albán":"019","Aldana":"022","Ancuya":"036","Arboleda":"051","Barbacoas":"079","Belén":"083","Buesaco":"110","Colón":"203","Consacá":"207","Contadero":"210","Córdoba":"215","Cuaspud Carlosama":"224","Cumbal":"227","Cumbitara":"233","Chachagüí":"240","El Charco":"250","El Peñol":"254","El Rosario":"256","El Tablón De Gómez":"258","El Tambo":"260","Funes":"287","Guachucal":"317","Guaitarilla":"320","Gualmatán":"323","Iles":"352","Imués":"354","Ipiales":"356","La Cruz":"378","La Florida":"381","La Llanada":"385","La Tola":"390","La Unión":"399","Leiva":"405","Linares":"411","Los Andes":"418","Magüí":"427","Mallama":"435","Mosquera":"473","Nariño":"480","Olaya Herrera":"490","Ospina":"506","Francisco Pizarro":"520","Policarpa":"540","Potosí":"560","Providencia":"565","Puerres":"573","Pupiales":"585","Ricaurte":"612","Roberto Payán":"621","Samaniego":"678","Sandoná":"683","San Bernardo":"685","San Lorenzo":"687","San Pablo":"693","San Pedro De Cartago":"694","Santa Bárbara":"696","Santacruz":"699","Sapuyes":"720","Taminango":"786","Tangua":"788","San Andrés De Tumaco":"835","Túquerres":"838","Yacuanquer":"885"}},"Norte De Santander":{"dep":"54","municipios":{"San José De Cúcuta":"001","Ábrego":"003","Arboledas":"051","Bochalema":"099","Bucarasica":"109","Cácota":"125","Cáchira":"128","Chinácota":"172","Chitagá":"174","Convención":"206","Cucutilla":"223","Durania":"239","El Carmen":"245","El Tarra":"250","El Zulia":"261","Gramalote":"313","Hacarí":"344","Herrán":"347","Labateca":"377","La Esperanza":"385","La Playa":"398","Los Patios":"405","Lourdes":"418","Mutiscua":"480","Ocaña":"498","Pamplona":"518","Pamplonita":"520","Puerto Santander":"553","Ragonvalia":"599","Salazar":"660","San Calixto":"670","San Cayetano":"673","Santiago":"680","Sardinata":"720","Silos":"743","Teorama":"800","Tibú":"810","Toledo":"820","Villa Caro":"871","Villa Del Rosario":"874"}},"Putumayo":{"dep":"86","municipios":{"Mocoa":"001","Colón":"219","Orito":"320","Puerto Asís":"568","Puerto Caicedo":"569","Puerto Guzmán":"571","Puerto Leguízamo":"573","Sibundoy":"749","San Francisco":"755","San Miguel":"757","Santiago":"760","Valle Del Guamuez":"865","Villagarzón":"885"}},"Quindío":{"dep":"63","municipios":{"Armenia":"001","Buenavista":"111","Calarcá":"130","Circasia":"190","Córdoba":"212","Filandia":"272","Génova":"302","La Tebaida":"401","Montenegro":"470","Pijao":"548","Quimbaya":"594","Salento":"690"}},"Risaralda":{"dep":"66","municipios":{"Pereira":"001","Apía":"045","Balboa":"075","Belén De Umbría":"088","Dosquebradas":"170","Guática":"318","La Celia":"383","La Virginia":"400","Marsella":"440","Mistrató":"456","Pueblo Rico":"572","Quinchía":"594","Santa Rosa De Cabal":"682","Santuario":"687"}},"Santander":{"dep":"68","municipios":{"Bucaramanga":"001","Aguada":"013","Albania":"020","Aratoca":"051","Barbosa":"077","Barichara":"079","Barrancabermeja":"081","Betulia":"092","Bolívar":"101","Cabrera":"121","California":"132","Capitanejo":"147","Carcasí":"152","Cepitá":"160","Cerrito":"162","Charalá":"167","Charta":"169","Chima":"176","Chipatá":"179","Cimitarra":"190","Concepción":"207","Confines":"209","Contratación":"211","Coromoro":"217","Curití":"229","El Carmen De Chucurí":"235","El Guacamayo":"245","El Peñón":"250","El Playón":"255","Encino":"264","Enciso":"266","Florián":"271","Floridablanca":"276","Galán":"296","Gámbita":"298","Girón":"307","Guaca":"318","Guadalupe":"320","Guapotá":"322","Guavatá":"324","Güepsa":"327","Hato":"344","Jesús María":"368","Jordán":"370","La Belleza":"377","Landázuri":"385","La Paz":"397","Lebrija":"406","Los Santos":"418","Macaravita":"425","Málaga":"432","Matanza":"444","Mogotes":"464","Molagavita":"468","Ocamonte":"498","Oiba":"500","Onzaga":"502","Palmar":"522","Palmas Del Socorro":"524","Páramo":"533","Piedecuesta":"547","Pinchote":"549","Puente Nacional":"572","Puerto Parra":"573","Puerto Wilches":"575","Rionegro":"615","Sabana De Torres":"655","San Andrés":"669","San Benito":"673","San Gil":"679","San Joaquín":"682","San José De Miranda":"684","San Miguel":"686","San Vicente De Chucurí":"689","Santa Bárbara":"705","Santa Helena Del Opón":"720","Simacota":"745","Socorro":"755","Suaita":"770","Sucre":"773","Suratá":"780","Tona":"820","Valle De San José":"855","Vélez":"861","Vetas":"867","Villanueva":"872","Zapatoca":"895"}},"Sucre":{"dep":"70","municipios":{"Sincelejo":"001","Buenavista":"110","Caimito":"124","Colosó":"204","Corozal":"215","Coveñas":"221","Chalán":"230","El Roble":"233","Galeras":"235","Guaranda":"265","La Unión":"400","Los Palmitos":"418","Majagual":"429","Morroa":"473","Ovejas":"508","Palmito":"523","Sampués":"670","San Benito Abad":"678","San Juan De Betulia":"702","San Marcos":"708","San Onofre":"713","San Pedro":"717","San Luis De Sincé":"742","Sucre":"771","Santiago De Tolú":"820","San José De Toluviejo":"823"}},"Tolima":{"dep":"73","municipios":{"Ibagué":"001","Alpujarra":"024","Alvarado":"026","Ambalema":"030","Anzoátegui":"043","Armero":"055","Ataco":"067","Cajamarca":"124","Carmen De Apicalá":"148","Casabianca":"152","Chaparral":"168","Coello":"200","Coyaima":"217","Cunday":"226","Dolores":"236","Espinal":"268","Falan":"270","Flandes":"275","Fresno":"283","Guamo":"319","Herveo":"347","Honda":"349","Icononzo":"352","Lérida":"408","Líbano":"411","San Sebastián De Mariquita":"443","Melgar":"449","Murillo":"461","Natagaima":"483","Ortega":"504","Palocabildo":"520","Piedras":"547","Planadas":"555","Prado":"563","Purificación":"585","Rioblanco":"616","Roncesvalles":"622","Rovira":"624","Saldaña":"671","San Antonio":"675","San Luis":"678","Santa Isabel":"686","Suárez":"770","Valle De San Juan":"854","Venadillo":"861","Villahermosa":"870","Villarrica":"873"}},"Valle Del Cauca":{"dep":"76","municipios":{"Santiago De Cali":"001","Alcalá":"020","Andalucía":"036","Ansermanuevo":"041","Argelia":"054","Bolívar":"100","Buenaventura":"109","Guadalajara De Buga":"111","Bugalagrande":"113","Caicedonia":"122","Calima":"126","Candelaria":"130","Cartago":"147","Dagua":"233","El Águila":"243","El Cairo":"246","El Cerrito":"248","El Dovio":"250","Florida":"275","Ginebra":"306","Guacarí":"318","Jamundí":"364","La Cumbre":"377","La Unión":"400","La Victoria":"403","Obando":"497","Palmira":"520","Pradera":"563","Restrepo":"606","Riofrío":"616","Roldanillo":"622","San Pedro":"670","Sevilla":"736","Toro":"823","Trujillo":"828","Tuluá":"834","Ulloa":"845","Versalles":"863","Vijes":"869","Yotoco":"890","Yumbo":"892","Zarzal":"895"}},"Vaupés":{"dep":"97","municipios":{"Mitú":"001","Carurú":"161","Pacoa":"511","Taraira":"666","Papunahua":"777","Yavaraté":"889"}},"Vichada":{"dep":"99","municipios":{"Puerto Carreño":"001","La Primavera":"524","Santa Rosalía":"624","Cumaribo":"773"}}};
+
+const $ = id => document.getElementById(id);
+
+function hide(id){ const el=$(id); if(el) el.style.display='none'; el && el.classList.remove('active','done'); }
+function show(id){ const el=$(id); if(el){ el.style.display=''; el.classList.add('active'); } }
+function markDone(id){ const el=$(id); if(el){ el.classList.remove('active'); el.classList.add('done'); el.querySelector('.step-num').textContent='✓'; } }
+
+function getFecha(){
+  const v=$('fecha').value;
+  if(!v) return null;
+  return v.replace(/-/g,'');
+}
+
+function inicializar(){
+  const sel=$('depto');
+  Object.keys(DIVIPOLA).sort().forEach(dep=>{
+    const opt=document.createElement('option');
+    opt.value=dep; opt.textContent=dep;
+    sel.appendChild(opt);
+  });
+}
+
+function cargarMunicipios(){
+  const dep=$('depto').value;
+  const sel=$('mpio');
+  sel.innerHTML='<option value="">— seleccionar municipio —</option>';
+  $('dane-display').style.display='none';
+  if(!dep){ sel.disabled=true; update(); return; }
+  const mpios=DIVIPOLA[dep].municipios;
+  Object.keys(mpios).sort().forEach(m=>{
+    const opt=document.createElement('option');
+    opt.value=mpios[m]; opt.textContent=m;
+    sel.appendChild(opt);
+  });
+  sel.disabled=false;
+  update();
+}
+
+function getDane(){
+  const dep=$('depto').value;
+  const mpio=$('mpio').value;
+  if(!dep||!mpio) return null;
+  const cod=DIVIPOLA[dep].dep+mpio;
+  $('dane-display').style.display='block';
+  $('dane-val').textContent=cod;
+  return cod;
+}
+
+function buildAnatomy(parts){
+  const classes=['chunk-fecha','chunk-dane','chunk-tipo','chunk-nivel','chunk-zona','chunk-extra'];
+  return parts.map((p,i)=>`<span class="chunk ${classes[i%classes.length]}">${p}</span>`).join('');
+}
+
+function getFolderPath(tipo, nivel){
+  const nivelMap = {'0':'01_interloc_0','1':'02_interloc_1','2':'03_interloc_2','3':'04_interloc_3','4':'05_interloc_4'};
+  const base = nivelMap[nivel] || '03_interloc_2';
+  let sub = '';
+  if(tipo==='infor_interloc'||tipo==='ficha_recol'||tipo==='carto_soci') sub = '01_infor_interloc';
+  else if(tipo==='regis_fotog'||tipo==='regis_video') sub = '02_regis_fotog';
+  else if(tipo==='list_asis') sub = '03_list_asis';
+  else sub = '04_difus';
+  return `<span>${base}</span> / <span>${sub}</span>`;
+}
+
+function update(){
+  const tipo=$('tipo').value;
+  const fecha=getFecha();
+  const dane=getDane();
+  const nivel=$('nivel').value;
+
+  // Ocultar todos los pasos opcionales
+  ['step2','step3','step4a','step4b','step4b-carto','step4b-carto1','step4c','step4d','step5'].forEach(s=>{
+    const el=$(s);
+    if(el){ el.style.display='none'; el.classList.remove('active','done'); }
+  });
+
+  if(!tipo){
+    $('result-name').textContent='Complete los campos para generar el nombre.';
+    $('result-name').className='result-name empty';
+    $('anatomy').innerHTML='';
+    $('btn-copy').disabled=true;
+    $('folder-section').style.display='none';
+    return;
+  }
+
+  show('step2');
+  show('step3');
+
+  let nombre='';
+  let parts=[];
+  let ok=false;
+
+  if(tipo==='infor_interloc'){
+    const niv=parseInt(nivel);
+    if(niv<=1){
+      show('step4a');
+      const actor=$('actor').value;
+      if(fecha&&!!dane){
+        parts=[fecha,dane,'infor_interloc',`${niv}`,actor];
+        nombre=parts.join('_'); ok=true;
+      }
+    } else {
+      show('step4b');
+      const zona=$('zona').value;
+      const uit=$('uit').value.trim();
+      const sector=$('sector').value.trim().replace(/[\s_-]+/g,'').toLowerCase().slice(0,16);
+      $('sector-label').textContent=zona==='rur'?'Nombre vereda / corregimiento':'Nombre barrio / sector';
+      if(fecha&&!!dane&&uit){
+        parts=[fecha,dane,'infor_interloc',`${niv}`,`uit_${uit}`,zona];
+        if(sector) parts.push(sector);
+        nombre=parts.join('_'); ok=true;
+      }
+    }
+    show('step5');
+  }
+
+  else if(tipo==='ficha_recol'){
+    const niv=parseInt(nivel);
+    if(niv<=1){
+      show('step4a');
+      const actor=$('actor').value;
+      if(fecha&&!!dane){
+        parts=[fecha,dane,'ficha_recol_info_interloc',`${niv}`,actor];
+        nombre=parts.join('_'); ok=true;
+      }
+    } else {
+      show('step4b');
+      const zona=$('zona').value;
+      const uit=$('uit').value.trim();
+      const sector=$('sector').value.trim().replace(/[\s_-]+/g,'').toLowerCase().slice(0,16);
+      $('sector-label').textContent=zona==='rur'?'Nombre vereda / corregimiento':'Nombre barrio / sector';
+      if(fecha&&!!dane&&uit){
+        parts=[fecha,dane,'ficha_recol_info_interloc',`${niv}`,`uit_${uit}`,zona];
+        if(sector) parts.push(sector);
+        nombre=parts.join('_'); ok=true;
+      }
+    }
+    show('step5');
+  }
+
+  else if(tipo==='carto_soci'){
+    const niv=parseInt(nivel);
+    if(niv===1){
+      // Nivel 1 comunitario: sin UIT, con veredas
+      show('step4b-carto1');
+      const veredas=$('veredas-carto1').value.trim().replace(/[\s_-]+/g,'').toLowerCase().slice(0,16);
+      if(fecha&&!!dane){
+        parts=[fecha,dane,'carto_soci_interloc_1_comun'];
+        if(veredas) parts.push(veredas);
+        nombre=parts.join('_'); ok=true;
+      }
+    } else {
+      // Niveles 2 y 3: con UIT, zona y veredas múltiples
+      show('step4b-carto');
+      const zona=$('zona-carto').value;
+      const uit=$('uit-carto').value.trim();
+      const veredas=$('veredas-carto').value.trim().replace(/[\s_-]+/g,'').toLowerCase().slice(0,16);
+      if(fecha&&!!dane&&uit){
+        parts=[fecha,dane,'carto_soci_interloc',`${niv}`,`uit_${uit}`,zona];
+        if(veredas) parts.push(veredas);
+        nombre=parts.join('_'); ok=true;
+      }
+    }
+    show('step5');
+  }
+
+  else if(tipo==='regis_fotog'||tipo==='regis_video'){
+    show('step4c');
+    const num=$('numfoto').value.trim()||'01';
+    const zf=$('zona-foto').value;
+    const tip=tipo==='regis_fotog'?'regis_fotog':'regis_video';
+    if(fecha&&!!dane){
+      parts=[fecha,dane,tip,num,`interloc_${nivel}`,zf];
+      nombre=parts.join('_'); ok=true;
+    }
+  }
+
+  else if(tipo==='list_asis'){
+    const niv=parseInt(nivel);
+    if(niv<=1||niv===4){
+      show('step4a');
+      const actor=$('actor').value;
+      if(fecha&&!!dane){
+        parts=[fecha,dane,'list_asis',`interloc_${nivel}`,actor];
+        nombre=parts.join('_'); ok=true;
+      }
+    } else {
+      show('step4b');
+      const zona=$('zona').value;
+      const uit=$('uit').value.trim();
+      const sector=$('sector').value.trim().replace(/[\s_-]+/g,'').toLowerCase().slice(0,16);
+      $('sector-label').textContent=zona==='rur'?'Nombre vereda / corregimiento':'Nombre barrio / sector';
+      if(fecha&&!!dane&&uit){
+        parts=[fecha,dane,'list_asis',`interloc_${nivel}`,`uit_${uit}`,zona];
+        if(sector) parts.push(sector);
+        nombre=parts.join('_'); ok=true;
+      }
+    }
+    show('step5');
+  }
+
+  else if(tipo==='difus_perif'||tipo==='difus_volan'){
+    const sub=tipo==='difus_perif'?'perif':'volan';
+    if(fecha&&!!dane){
+      parts=[fecha,dane,`difus_${sub}`,`interloc_${nivel}`];
+      nombre=parts.join('_'); ok=true;
+    }
+    show('step5');
+  }
+
+  else if(tipo==='convoc'){
+    if(fecha&&!!dane){
+      parts=[fecha,dane,'convoc',`interloc_${nivel}`];
+      nombre=parts.join('_'); ok=true;
+    }
+    show('step5');
+  }
+
+  else if(tipo==='ofici_convoc'){
+    if(fecha&&!!dane){
+      parts=[fecha,dane,'ofici_convoc',`interloc_${nivel}`];
+      nombre=parts.join('_'); ok=true;
+    }
+    show('step5');
+  }
+
+  else if(tipo==='encu'){
+    const niv=parseInt(nivel);
+    if(niv<=1||niv===4){
+      show('step4a');
+      const actor=$('actor').value;
+      if(fecha&&!!dane){
+        parts=[fecha,dane,'encu_interloc',`${niv}`,actor];
+        nombre=parts.join('_'); ok=true;
+      }
+    } else {
+      show('step4b');
+      const zona=$('zona').value;
+      const uit=$('uit').value.trim();
+      const sector=$('sector').value.trim().replace(/[\s_-]+/g,'').toLowerCase().slice(0,16);
+      $('sector-label').textContent=zona==='rur'?'Nombre vereda / corregimiento':'Nombre barrio / sector';
+      if(fecha&&!!dane&&uit){
+        parts=[fecha,dane,'encu_interloc',`${niv}`,`uit_${uit}`,zona];
+        if(sector) parts.push(sector);
+        nombre=parts.join('_'); ok=true;
+      }
+    }
+    show('step5');
+  }
+
+  else if(tipo==='ppt_socializa'){
+    $('step3').style.display='none';
+    show('step4d');
+    const ppt=$('ppt').value;
+    if(fecha&&!!dane){
+      parts=[fecha,dane,'ppt_socializa',ppt];
+      nombre=parts.join('_'); ok=true;
+    }
+    show('step5');
+  }
+
+  const consec=parseInt($('consec').value)||0;
+  if(ok&&consec>0){
+    const c=String(consec).padStart(2,'0');
+    parts.push(c);
+    nombre+='_'+c;
+  }
+
+  const el=$('result-name');
+  const btn=$('btn-copy');
+  const anat=$('anatomy');
+  const fold=$('folder-section');
+
+  if(ok){
+    el.textContent=nombre;
+    el.className='result-name';
+    btn.disabled=false;
+    anat.innerHTML=buildAnatomy(parts);
+    fold.style.display='block';
+    $('folder-path').innerHTML=getFolderPath(tipo,nivel);
+  } else {
+    el.textContent='Complete todos los campos requeridos.';
+    el.className='result-name empty';
+    btn.disabled=true;
+    anat.innerHTML='';
+    fold.style.display='none';
+  }
+}
+
+function copiar(){
+  const txt=$('result-name').textContent;
+  if(!txt||$('result-name').classList.contains('empty')) return;
+  navigator.clipboard.writeText(txt).then(()=>{
+    const btn=$('btn-copy');
+    btn.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> ¡Copiado!';
+    setTimeout(()=>{btn.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copiar nombre';},2200);
+  });
+}
+
+function limpiar(){
+  $('tipo').value='';
+  $('fecha').value='';
+  $('depto').value='';
+  $('mpio').innerHTML='<option value="">— primero seleccione departamento —</option>';
+  $('mpio').disabled=true;
+  $('dane-display').style.display='none';
+  $('nivel').value='2';
+  $('actor').value='institu';
+  $('zona').value='rur';
+  $('uit').value='';
+  $('sector').value='';
+  $('numfoto').value='';
+  $('zona-foto').value='rur';
+  $('ppt').value='pdigral';
+  $('consec').value='0';
+  $('zona-carto').value='rur';
+  $('uit-carto').value='';
+  $('veredas-carto').value='';
+  $('veredas-carto1').value='';
+  update();
+}
+
+inicializar();
+update();
+</script>
+</body>
+</html>
