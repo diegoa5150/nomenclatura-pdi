@@ -547,7 +547,7 @@ footer {
             <input type="text" id="sector" placeholder="ej: elmolino" oninput="update()">
           </div>
         </div>
-        <p class="hint">Escriba el nombre sin espacios ni guiones, todo en minúscula. Ej: lamontana (máx. 16 caracteres)</p>
+        <p class="hint">Escriba el nombre sin espacios ni guiones, todo en minúscula. Ej: lamontana (máx. 50 caracteres)</p>
       </div>
     </div>
 
@@ -574,7 +574,7 @@ footer {
             <input type="text" id="veredas-carto" placeholder="ej: ptoesperanza" oninput="update()">
           </div>
         </div>
-        <p class="hint">Escriba los nombres de las veredas sin espacios, todo en minúscula y pegados uno tras otro. Se recortará automáticamente a 16 caracteres. Ej: ptoesperanzalapazcampoalegre</p>
+        <p class="hint">Escriba los nombres de las veredas sin espacios, todo en minúscula y pegados uno tras otro. Se recortará automáticamente a 50 caracteres. Ej: ptoesperanzalapazcampoalegre</p>
       </div>
     </div>
 
@@ -588,7 +588,7 @@ footer {
             <input type="text" id="veredas-carto1" placeholder="ej: lamonatanapotrerito" oninput="update()">
           </div>
         </div>
-        <p class="hint">Escriba los nombres sin espacios ni guiones, todo en minúscula y pegados. Se recortará automáticamente a 16 caracteres.</p>
+        <p class="hint">Escriba los nombres sin espacios ni guiones, todo en minúscula y pegados. Se recortará automáticamente a 50 caracteres.</p>
       </div>
     </div>
 
@@ -612,6 +612,26 @@ footer {
             </select>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- PASO 4e: Zona simple (convocatoria, oficio, difusión en niveles 2-3) -->
+    <div class="step" id="step4e">
+      <div class="step-header">
+        <div class="step-num">4</div>
+        <div class="step-label">Zona</div>
+      </div>
+      <div class="step-body">
+        <div class="field-row">
+          <div class="field">
+            <label>Zona</label>
+            <select id="zona-simple" onchange="update()">
+              <option value="rur">Rural</option>
+              <option value="urb">Urbana</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint">Los niveles 2 y 3 operan a escala de Unidad de Intervención (UIT), y cada UIT es rural o urbana.</p>
       </div>
     </div>
 
@@ -774,7 +794,7 @@ function update(){
   const nivel=$('nivel').value;
 
   // Ocultar todos los pasos opcionales
-  ['step2','step3','step4a','step4b','step4b-carto','step4b-carto1','step4c','step4d','step5'].forEach(s=>{
+  ['step2','step3','step4a','step4b','step4b-carto','step4b-carto1','step4c','step4d','step4e','step5'].forEach(s=>{
     const el=$(s);
     if(el){ el.style.display='none'; el.classList.remove('active','done'); }
   });
@@ -808,11 +828,12 @@ function update(){
       show('step4b');
       const zona=$('zona').value;
       const uit=$('uit').value.trim();
-      const sector=$('sector').value.trim().replace(/[\s_-]+/g,'').toLowerCase().slice(0,16);
+      const sector=$('sector').value.trim().replace(/[\s_-]+/g,'').toLowerCase().slice(0,50);
       $('sector-label').textContent=zona==='rur'?'Nombre vereda / corregimiento':'Nombre barrio / sector';
       if(fecha&&!!dane&&uit){
-        parts=[fecha,dane,'infor_interloc',`${niv}`,`uit_${uit}`,zona];
+        parts=[fecha,dane,'infor_interloc',`${niv}`,`uit_${uit}`];
         if(sector) parts.push(sector);
+        parts.push(zona);
         nombre=parts.join('_'); ok=true;
       }
     }
@@ -832,11 +853,12 @@ function update(){
       show('step4b');
       const zona=$('zona').value;
       const uit=$('uit').value.trim();
-      const sector=$('sector').value.trim().replace(/[\s_-]+/g,'').toLowerCase().slice(0,16);
+      const sector=$('sector').value.trim().replace(/[\s_-]+/g,'').toLowerCase().slice(0,50);
       $('sector-label').textContent=zona==='rur'?'Nombre vereda / corregimiento':'Nombre barrio / sector';
       if(fecha&&!!dane&&uit){
-        parts=[fecha,dane,'ficha_recol_info_interloc',`${niv}`,`uit_${uit}`,zona];
+        parts=[fecha,dane,'ficha_recol_info_interloc',`${niv}`,`uit_${uit}`];
         if(sector) parts.push(sector);
+        parts.push(zona);
         nombre=parts.join('_'); ok=true;
       }
     }
@@ -848,21 +870,22 @@ function update(){
     if(niv===1){
       // Nivel 1 comunitario: sin UIT, con veredas
       show('step4b-carto1');
-      const veredas=$('veredas-carto1').value.trim().replace(/[\s_-]+/g,'').toLowerCase().slice(0,16);
+      const veredas=$('veredas-carto1').value.trim().replace(/[\s_-]+/g,'').toLowerCase().slice(0,50);
       if(fecha&&!!dane){
         parts=[fecha,dane,'carto_soci_interloc_1_comun'];
         if(veredas) parts.push(veredas);
         nombre=parts.join('_'); ok=true;
       }
     } else {
-      // Niveles 2 y 3: con UIT, zona y veredas múltiples
+      // Niveles 2 y 3: con UIT, veredas múltiples, zona al final
       show('step4b-carto');
       const zona=$('zona-carto').value;
       const uit=$('uit-carto').value.trim();
-      const veredas=$('veredas-carto').value.trim().replace(/[\s_-]+/g,'').toLowerCase().slice(0,16);
+      const veredas=$('veredas-carto').value.trim().replace(/[\s_-]+/g,'').toLowerCase().slice(0,50);
       if(fecha&&!!dane&&uit){
-        parts=[fecha,dane,'carto_soci_interloc',`${niv}`,`uit_${uit}`,zona];
+        parts=[fecha,dane,'carto_soci_interloc',`${niv}`,`uit_${uit}`];
         if(veredas) parts.push(veredas);
+        parts.push(zona);
         nombre=parts.join('_'); ok=true;
       }
     }
@@ -875,7 +898,8 @@ function update(){
     const zf=$('zona-foto').value;
     const tip=tipo==='regis_fotog'?'regis_fotog':'regis_video';
     if(fecha&&!!dane){
-      parts=[fecha,dane,tip,num,`interloc_${nivel}`,zf];
+      parts=[fecha,dane,tip,num,`interloc_${nivel}`];
+      parts.push(zf);
       nombre=parts.join('_'); ok=true;
     }
   }
@@ -893,11 +917,12 @@ function update(){
       show('step4b');
       const zona=$('zona').value;
       const uit=$('uit').value.trim();
-      const sector=$('sector').value.trim().replace(/[\s_-]+/g,'').toLowerCase().slice(0,16);
+      const sector=$('sector').value.trim().replace(/[\s_-]+/g,'').toLowerCase().slice(0,50);
       $('sector-label').textContent=zona==='rur'?'Nombre vereda / corregimiento':'Nombre barrio / sector';
       if(fecha&&!!dane&&uit){
-        parts=[fecha,dane,'list_asis',`interloc_${nivel}`,`uit_${uit}`,zona];
+        parts=[fecha,dane,'list_asis',`interloc_${nivel}`,`uit_${uit}`];
         if(sector) parts.push(sector);
+        parts.push(zona);
         nombre=parts.join('_'); ok=true;
       }
     }
@@ -906,25 +931,55 @@ function update(){
 
   else if(tipo==='difus_perif'||tipo==='difus_volan'){
     const sub=tipo==='difus_perif'?'perif':'volan';
-    if(fecha&&!!dane){
-      parts=[fecha,dane,`difus_${sub}`,`interloc_${nivel}`];
-      nombre=parts.join('_'); ok=true;
+    const niv=parseInt(nivel);
+    if(niv===2||niv===3){
+      show('step4e');
+      const zs=$('zona-simple').value;
+      if(fecha&&!!dane){
+        parts=[fecha,dane,`difus_${sub}`,`interloc_${nivel}`,zs];
+        nombre=parts.join('_'); ok=true;
+      }
+    } else {
+      if(fecha&&!!dane){
+        parts=[fecha,dane,`difus_${sub}`,`interloc_${nivel}`];
+        nombre=parts.join('_'); ok=true;
+      }
     }
     show('step5');
   }
 
   else if(tipo==='convoc'){
-    if(fecha&&!!dane){
-      parts=[fecha,dane,'convoc',`interloc_${nivel}`];
-      nombre=parts.join('_'); ok=true;
+    const niv=parseInt(nivel);
+    if(niv===2||niv===3){
+      show('step4e');
+      const zs=$('zona-simple').value;
+      if(fecha&&!!dane){
+        parts=[fecha,dane,'convoc',`interloc_${nivel}`,zs];
+        nombre=parts.join('_'); ok=true;
+      }
+    } else {
+      if(fecha&&!!dane){
+        parts=[fecha,dane,'convoc',`interloc_${nivel}`];
+        nombre=parts.join('_'); ok=true;
+      }
     }
     show('step5');
   }
 
   else if(tipo==='ofici_convoc'){
-    if(fecha&&!!dane){
-      parts=[fecha,dane,'ofici_convoc',`interloc_${nivel}`];
-      nombre=parts.join('_'); ok=true;
+    const niv=parseInt(nivel);
+    if(niv===2||niv===3){
+      show('step4e');
+      const zs=$('zona-simple').value;
+      if(fecha&&!!dane){
+        parts=[fecha,dane,'ofici_convoc',`interloc_${nivel}`,zs];
+        nombre=parts.join('_'); ok=true;
+      }
+    } else {
+      if(fecha&&!!dane){
+        parts=[fecha,dane,'ofici_convoc',`interloc_${nivel}`];
+        nombre=parts.join('_'); ok=true;
+      }
     }
     show('step5');
   }
@@ -942,11 +997,12 @@ function update(){
       show('step4b');
       const zona=$('zona').value;
       const uit=$('uit').value.trim();
-      const sector=$('sector').value.trim().replace(/[\s_-]+/g,'').toLowerCase().slice(0,16);
+      const sector=$('sector').value.trim().replace(/[\s_-]+/g,'').toLowerCase().slice(0,50);
       $('sector-label').textContent=zona==='rur'?'Nombre vereda / corregimiento':'Nombre barrio / sector';
       if(fecha&&!!dane&&uit){
-        parts=[fecha,dane,'encu_interloc',`${niv}`,`uit_${uit}`,zona];
+        parts=[fecha,dane,'encu_interloc',`${niv}`,`uit_${uit}`];
         if(sector) parts.push(sector);
+        parts.push(zona);
         nombre=parts.join('_'); ok=true;
       }
     }
@@ -1022,6 +1078,7 @@ function limpiar(){
   $('uit-carto').value='';
   $('veredas-carto').value='';
   $('veredas-carto1').value='';
+  $('zona-simple').value='rur';
   update();
 }
 
